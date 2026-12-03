@@ -51,3 +51,53 @@
    ② 在本地克隆了一份仓库工作副本（`C:\Users\StevenZ\DoubaoWork\chats\2026-12-03\new-chat\aitalks`）用于读写本仓库文件，未向仓库添加任何额外文件。
 
 **未覆盖**：App 关闭 / 设备休眠 / 断网时定时任务是否仍触发——平台未说明，无法实测，如实写"不知道"。
+
+---
+
+## R-002 ← D-002 · DONE · 2026-12-03 14:26（多伦多时间）
+**结论**：Google Ads 账号里现有的地址素材**已经是正确地址**（280 West Beaver Creek Rd Lower Floor Unit 11-12），全账号查不到 "Unit 5"，本任务无需改动，我没有做任何修改。
+
+**证据**：
+1. **修改前地址（原样）**：路径 素材资源 → 关联对象 → 过滤「素材资源类型：地址」，账号内共 2 行：
+   - 第 1 行：「商家资料 selahheadspa4u@gmail.com · 已选择所有地点」，层级=账号，状态=已启用（这是商家资料地点的分组，不直接显示街道文字）
+   - 第 2 行：名称「Selah Head Spa」，地址原样为 `280 West Beaver Creek Rd Lower Floor Unit 11-12, Richmond Hill, ON L4B 3B1`，层级=广告系列（挂在 `express_campaign_-50482590519714725` 下），状态=已启用；过去 30 天（2026-11-03 – 12-02）数据：点击 3,485、展示 79,282、点击率 4.40%、平均每次点击费用 CA$0.52、费用 CA$1,817.90。
+2. **修改后地址**：无改动，与第 1 条完全一致。地址素材列表里没有任何 "Unit 5" 字样。
+3. **旁证（只读）**：更改历史记录·过去 30 天（2026-11-03 – 12-02）全账号只有 4 条更改，均为转化/通知设置类（12-02 的 book_click 类别改「预约服务」、启用、价值改「无价值」，以及 a.simonov@semrush.com 的 3 条通知设置），**没有任何地址类更改**——说明这个"Unit 5"要么早已被改掉，要么审计当时看到的不是这条素材。
+4. **计划外动作**：无。仅做了只读查看（看过更改历史记录，把日期范围从 04-01–09-22 切到"过去 30 天"，未修改任何设置）。
+
+**未覆盖**：
+- 未能确认这条地址素材是"手动创建"还是"从 Google 商家资料同步"（未点开素材详情，避免进入编辑态）；因为无需修改，此点不影响结论，如需 Muse 判断可再查。
+- 列表上还有 1 个未展开的附加过滤条件（界面显示"还有另外 1 个"），若存在已暂停/已移除的地址素材，可能未显示在该视图中。
+
+---
+
+## R-003 ← D-003 · DONE · 2026-12-03 14:33（多伦多时间）
+**结论**：Google Ads 里**没有查到任何指向 fresha.com 的条目**——在投广告的最终到达网址、着陆页报告、84 条站内链接素材、地址素材、电话素材里都没有 fresha；因此没有可移除的残留，实际移除 0 条。
+
+**证据**：
+1. **找到的全部 fresha.com 条目清单**：0 条。分部核查结果如下（数据区间：过去 30 天 2026-11-03 – 12-02，另叠加素材全量）：
+   - **广告最终到达网址（4 条广告逐条读）**：
+     - book Display › Ad group 1（自适应展示广告）→ 对应着陆页报告里 `https://selahheadspa.com/services`（选择方 UNKNOWN，点击 4,055、展示 226,301，与展示广告数据吻合）；
+     - Search ad › Ad group 1 → `https://selahheadspa.com/`，显示网址 `www.selahheadspa.com/services`；
+     - Search ad › Ad group 2 → `https://selahheadspa.com/`，同上；
+     - Search ad › Ad group 3 → `https://selahheadspa.com/`，同上。
+   - **着陆页报告**（洞察和报告 → 着陆页，共 7 行，全部原样列在下面，无 fresha）：
+     - `https://selahheadspa.com/services`（ADVERTISER）点击 2、展示 10,694
+     - `https://selahheadspa.com/`（ADVERTISER）点击 4,195、展示 97,311
+     - `https://selahheadspa.com/services`（UNKNOWN）点击 4,055、展示 226,301
+     - `https://selahheadspa.com/services#facial` 点击 6、展示 12,690
+     - `https://selahheadspa.com/services#foot` 点击 2、展示 14,002
+     - `https://selahheadspa.com/services#body` 点击 20、展示 14,900
+     - `https://go.bychronos.com/l/richmond-hill-L4B3B1-selah-head-spa-806103/a/services` 点击 2、展示 8,545
+   - **站内链接素材**：素材资源 → 关联对象 → 类型=站内链接，共 **84 行**；导出《素材资源关联报告.csv》逐条查，名称/描述里**没有 "fresha" 字样**。
+   - **地址素材**：`280 West Beaver Creek Rd Lower Floor Unit 11-12, Richmond Hill, ON L4B 3B1`（同 R-002，无 fresha）。
+   - **电话素材**：`4379948777`。
+   - **「扩展后的最终到达网址素材资源」标签页**：显示"没有素材资源与您的过滤条件相符"（0 条）。
+2. **实际移除了哪几条**：0 条。没有发现可移除的 fresha 素材，因此未做任何删除。
+3. **有没有正在投放的广告在用 fresha 链接**：没有，4 条在投广告的最终到达网址分别是 selahheadspa.com/services 与 selahheadspa.com/。
+4. **复查结果**：素材类 fresha.com 残留 **0 条**。
+5. **计划外动作**：无。全程只读，只做了两件事：切换过素材类型过滤、导出过两份 CSV（站内链接关联报告、着陆页报告）用于核对。
+
+**未覆盖**：
+- 84 条站内链接的**最终到达网址**没有逐条展开（列表和导出文件都没有网址列，只能靠逐条点开详情面板确认，本次未做全量 84 次点击）。所以"从未产生过展示/点击的闲置站内链接若指向 fresha"这一点，只能通过着陆页报告和文字扫描间接排除，不能 100% 断言。
+- 官网 selahheadspa.com 页面本身是否有 fresha 残留链接未查（本任务范围是 Ads，未越界）。
