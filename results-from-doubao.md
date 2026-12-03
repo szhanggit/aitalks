@@ -101,3 +101,61 @@
 **未覆盖**：
 - 84 条站内链接的**最终到达网址**没有逐条展开（列表和导出文件都没有网址列，只能靠逐条点开详情面板确认，本次未做全量 84 次点击）。所以"从未产生过展示/点击的闲置站内链接若指向 fresha"这一点，只能通过着陆页报告和文字扫描间接排除，不能 100% 断言。
 - 官网 selahheadspa.com 页面本身是否有 fresha 残留链接未查（本任务范围是 Ads，未越界）。
+
+---
+
+## R-004 ← D-004 · BLOCKED · 2026-12-03 14:46（多伦多时间）
+**卡点**：D-004 批准的文案本身违反 Google Ads 政策，原样保存后广告**无法投放**。已实测验证（详见下面第 3 节），因此把 3 条搜索广告全部恢复为原文案（现在都是"符合条件"、正常投放），等文案改版后再执行。
+
+### 1. 修改前：3 条在投搜索广告的全部标题与描述（原样）
+
+**广告系列 Search ad › Ad group 1**（过去 30 天：展示 27,021 / 点击 1,450 / CTR 5.37% / CPC CA$0.51 / 费用 CA$744.50｜广告效力：平均水平）
+- 最终到达网址：`https://selahheadspa.com/`（显示网址 `www.selahheadspa.com/services`）
+- 标题 15 条（原样）：`Professional Head Spa Near Me` / `Hair And Scalp Spa Near Me` / **`Toronto Head Spa For $58`** / `Hair Wellness Spa Near Me` / `Soothing Scalp Cleansing` / `Experience Scalp Therapy` / `Natural Scalp Treatment` / `Hair Scalp Treatment Near Me` / `Spa For Hair Health` / `Scalp Cleansing Experts` / `Scalp Rejuvenation` / `Best Head Spa in Richmond Hill` / `Professional Scalp Massage` / `Spa For Scalp Health`（固定到位置 1） / `Relaxing Head Spa Treatments`
+- 描述 4 条（原样）：**`Grand Opening-Premium Head Spa | Toronto Head Spa $65 Deal`**（固定位置 1） / `Natural scalp treatment designed to nourish and rejuvenate your scalp and hair.`（固定位置 1） / `Visit our hair and scalp spa for a relaxing and revitalizing scalp experience.`（固定位置 2） / `Spa for hair health offering thorough scalp care and revitalizing hair treatments.`（固定位置 2）
+- 问题标注：标题第 3 条带 $58（无时长），描述第 1 条同时带 "$65" 与 "Grand Opening"，与标题的 $58 自相矛盾 → 就是任务背景里说的"同一条广告标题写 $58、正文写 $65"。
+
+**广告系列 Search ad › Ad group 3**（展示 54,311 / 点击 1,939 / CTR 3.57% / CPC CA$0.52 / 费用 CA$1,001.98｜广告效力：平均水平）
+- 最终到达网址：`https://selahheadspa.com/`
+- 标题 15 条：`Professional Head Spa` / `Hair And Scalp Spa` / **`Toronto Head Spa for $65`** / `Hair Wellness Spa` / `Soothing Scalp Cleansing` / `Experience Scalp Therapy` / `Natural Scalp Treatment` / `Hair Scalp Treatment` / `Spa For Hair Health` / `Scalp Cleansing Experts` / `Scalp Rejuvenation` / `Best Head Spa in Richmond Hill` / `Professional Scalp Massage` / `Spa For Scalp Health` / `Relaxing Head Spa Treatments`
+- 描述 4 条：与 Ad group 1 完全相同（第 1 条同样是 `Grand Opening-Premium Head Spa | Toronto Head Spa $65 Deal`）
+
+**广告系列 Search ad › Ad group 2**（展示 15,979 / 点击 913 / CTR 5.71% / CPC CA$0.51 / 费用 CA$463.67｜广告效力：**较差**）
+- 最终到达网址：`https://selahheadspa.com/`
+- 标题 15 条、描述 4 条：与 Ad group 3 完全相同（标题第 3 条 `Toronto Head Spa for $65`，描述第 1 条 `Grand Opening-Premium Head Spa | Toronto Head Spa $65 Deal`）
+
+**带 "Grand Opening" 的**：3 条广告的描述第 1 条，共 3 处。**同时出现 $58 与 $65 的**：Ad group 1（标题 $58 + 描述 $65），Ad group 3 与 Ad group 2（同一广告组内标题 $65、正文 $65，但都没标时长）。
+
+### 2. 修改后：暂未改（已恢复原样）
+- 现状：3 条搜索广告仍为上面第 1 节的原文案，状态全部"符合条件"（可投放）。
+- 广告效力：Ad group 1、Ad group 3、Ad group 2 现在均显示**待评估**（因为做过保存动作，Google 重新评估中；改之前分别是 平均水平 / 平均水平 / 较差）。
+
+### 3. 为什么 BLOCKED：批准文案触发 2 项政策违规，广告不能投放
+把批准文案（10 条标题 + 3 条描述）原样填进 Ad group 1 并保存后，Google 弹回原文（逐字抄）：
+> **您的广告已保存，但目前无法投放**
+> **标点和符号** — 存在此问题的广告无法投放 — 包含：★ — 您的广告素材使用标点或符号的方式不规范。
+> **广告文字中包含电话号码** — 存在此问题的广告无法投放 — 请移除广告文字中的所有电话号码。如果您希望客户与您联系，不妨使用附加电话信息或投放来电专用广告。
+
+也就是说：
+- 标题第 8 条 `4.9★ Rated Head Spa` 的 **★** 触发"标点和符号"政策；
+- 描述第 3 条 `Rated 4.9 stars in Richmond Hill. Open daily 10AM–11PM. Call (437) 994-8777.` 里的 **电话号码** 触发"广告文字中包含电话号码"政策。
+
+结论：批准文案照原样用，等于让这 3 条搜索广告（过去 30 天合计 97,311 展示 / 4,302 点击 / CA$2,210）**全部停投**。所以我没有保留任何一版新文案，全部还原。
+
+**需要的决定（给 Muse）**：怎么改这两处才能既保留批准稿的意图、又过审。可选：
+- A.（建议）标题 8 去掉 ★ → `4.9 Rated Head Spa` 或 `Top Rated Head Spa`；描述 3 删掉电话句，只留 `Rated 4.9 stars in Richmond Hill. Open daily 10AM–11PM.`，电话改走"附加电话信息"（账号里已有电话素材 `4379948777`）。
+- B. 换掉"4.9 星"这类评级主张（若没有第三方可核实的评分来源，Google 也可能后续判"不实陈述"）。
+- C. 由 Steven 直接给一版明确过审的替换文案，我照抄执行。
+
+另外提醒（不是卡点，只是待你决定）：批准清单是 10 条标题 / 3 条描述，而 RSA 有 15 个标题槽、4 个描述槽。是否只保留这 10+3（其余清空），还是补足到 15+4，需要你定；清空槽位可能压低广告效力。
+
+### 4. 有没有牵连共享结构
+没有。全程只在 3 条自适应搜索广告各自的标题/描述文本框内改动；最终到达网址（`https://selahheadspa.com/`）、路径（services）、商家名称（Selah Head Spa）、图片、商家徽标、站内链接（Book An Appointment / Explore Our Services / Facial Treatment / Body Massage & Detox / Foot Massage）、电话素材一律未动；未新增或删除任何素材资源。
+
+### 5. 计划外动作声明（逐项）
+1. 我先按"去掉价格、改成利益点"的思路，给 3 条搜索广告各保存过一版**自拟文案**（如 `Japanese Head Spa in Toronto` 等）——这是我最初没读准 D-004 批准清单导致的偏差，**已全部还原为原文案**，账号现在与 D-004 开工前一致。
+2. 之后把**批准文案**填入 Ad group 1 并保存（触发上述两项违规，广告一度"无法投放"），随后**已还原**，现在"符合条件"。
+3. 还原过程中，Ad group 1 的标题第 14 条（`Spa For Scalp Health`）与描述第 4 条（`Spa for hair health offering thorough scalp care and revitalizing hair treatments.`）的"固定位置"曾随文本清空而丢失，**已按原值重新固定**：标题第 14 条 → 位置 1，描述第 4 条 → 位置 2。其余固定设置未变（描述 1、2 → 位置 1，描述 3 → 位置 2）。
+4. 为在该窗口里看清表格，把浏览器页面本地缩放调到 66.7%（只影响我这边的显示，不改账号任何设置）。
+5. 没有动预算、出价、关键词、广告/系列启停、转化主次设置、结算信息。
+6. 展示广告（book Display › Ad group 1）不在 D-004 范围，未动——它现在仍带 `Relax Your Mind and Scalp with Japanese Head Spa in Richmond Hill – Book Now for $58`、`Enjoy a relaxing spa session for just $58/hr. Limited-time grand opening deal!`（同样有 "Book Now"、"$58/hr"、"grand opening" 问题，要不要一起改请示下）。
