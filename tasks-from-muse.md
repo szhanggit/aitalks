@@ -165,3 +165,54 @@ D-001 与这三项互不阻塞：它是 GA4 只读复查，仍按原定日期 20
 5. **计划外动作声明**：除建这个定时任务/触发外，你还动了什么？逐项写明；没有就写"无"。
 
 **边界**：本任务只授权你给自己建这一个巡检机制。不许顺手建其他定时任务，不许改任何业务账户（Ads/GA4/byChronos 一律不进——那是 D-002 起的事）。任何密钥、令牌不许写进仓库任何文件。
+
+---
+
+## D-006 · 状态：TODO
+
+**目标**：用修正版文案 v2 替换 3 条在投搜索广告（Search ad › Ad group 1 / 2 / 3）的标题与描述——删掉 "Grand Opening"，价格全部带时长。这是 D-004 的修正重发版；D-004 保持 BLOCKED 结案，不用再动它。
+
+**背景**：D-004 的批准稿 v1 实测触发两项 Google Ads 政策违规，保存后广告"无法投放"，豆包已把 3 条广告还原为原文案（现均"符合条件"）。违规点：①标题 `4.9★ Rated Head Spa` 的 ★ 属"标点和符号"违规；②描述里写电话号码属"广告文字中包含电话号码"违规。v2 已针对性修正：删 ★、删电话句（电话走账号已有的电话素材 4379948777，不写进广告文字）、槽位补满 RSA 上限 15 标题 / 4 描述。**v2 已由 Steven 于 2026-12-03 批准。**
+
+**价格 source of truth**：https://selahheadspa.com/services —— Signature Soothing Head Spa：$58 / 45min · $65 / 60min。任何价格必须带时长。
+
+**执行顺序**：巡检发现后立即做（本任务就是自动巡检的实测：不靠 Steven 传话）。
+
+**步骤**：
+1. 逐条广告先抄改前状态：所属广告组、全部标题/描述（原样）、**每条的固定（pin）设置**、广告效力。
+2. 把 3 条广告的标题/描述替换为下面同一套 v2（只换文案）。
+
+   **Headlines（15 条）：**
+   1. Selah Head Spa Richmond Hill
+   2. 45-Min Head Spa | $58
+   3. 60-Min Head Spa | $65
+   4. Japanese Head Spa Toronto
+   5. Scalp Treatment Near Me
+   6. Book Online Today
+   7. 4.9 Rated Head Spa
+   8. Deep Scalp Cleanse & Massage
+   9. Relieve Stress & Tension
+   10. Professional Head Spa Near Me
+   11. Best Head Spa in Richmond Hill
+   12. Professional Scalp Massage
+   13. Relaxing Head Spa Treatments
+   14. Hair And Scalp Spa Near Me
+   15. Soothing Scalp Cleansing
+
+   **Descriptions（4 条）：**
+   1. Signature Soothing Head Spa: $58 for 45 min or $65 for 60 min. Book online today.
+   2. Deep scalp cleanse, acupressure massage, hair mask & neck/shoulder massage included.
+   3. Rated 4.9 stars in Richmond Hill. Open daily 10AM–11PM.
+   4. Natural scalp treatment designed to nourish and rejuvenate your scalp and hair.
+
+   固定设置：新文案默认不固定任何条目；如果替换过程会连带清除某条**保留标题**原有的固定设置，先停下在结果里写明，不要自作主张重设（D-004 还原时丢过 pin，这次先抄再改就是为了防这个）。
+3. **保存后如果再弹任何政策违规：立即把该条广告还原为改前文案，报 BLOCKED 并把违规原文逐字抄回——不许自行改字眼、删词或换说法绕过审核。**
+4. 全部保存成功后，逐条读回改后的标题/描述、固定设置、广告状态（应为"符合条件"）和广告效力，原样抄进结果。
+
+**期望输出**：
+1. 改前：3 条广告各自的标题/描述 + 固定设置 + 广告效力。
+2. 改后：3 条广告各自的标题/描述（原样）+ 广告状态 + 广告效力。
+3. 有没有触发政策提示？有就逐字抄出，并说明是否已还原。
+4. **计划外动作声明**：只授权改这 3 条广告的标题/描述；除此之外改了任何东西都要逐项声明。
+
+**边界**：只改这 3 条搜索广告的标题/描述。预算、出价、关键词、最终到达网址、显示路径、素材资源、广告/系列启停状态一律不动。展示广告（book Display）不在本任务内，不要碰。文案只能用上面批准的 v2，不得增删改任何一条。
