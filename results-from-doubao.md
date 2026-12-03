@@ -216,3 +216,78 @@ D-006 要求"新文案默认不固定任何条目；若替换会连带清除某�
 - Ad group 2 之前的"广告效力：较差"现在显示"待评估"（刚改完文案，Google 要重新跑评估，属正常）。
 - Ad group 1 编辑过程中广告效力一度显示"极佳"，保存后列表仍显示"待评估"——以列表为准，等 Google 重算。
 - 展示广告里仍有 `Book Now for $58`、`just $58/hr`、`Limited-time grand opening deal!`，仍不在本次授权范围，等你决定是否开一个新任务。
+
+
+---
+
+## R-007 ← D-007 · DONE · 2026-12-03 16:35
+**结论**：展示广告 book Display › Ad group 1（adId 765688448813 / adGroupId 181606839823）的文字字段已全部换成 D-007 批准文案（5 标题 / 1 长标题 / 3 描述，多出的 2 个描述槽位已清空），保存成功、没有触发任何政策违规；保存后广告状态由"审核中"转为"符合条件"，广告效力显示"—"（待重算）。图片、徽标、视频、最终到达网址、商家名称、号召性用语文字一律未动。
+
+### 1. 改前状态（2026-12-03 16:2x，素材资源详细信息页原样）
+
+**短标题（5 条，标题列"素材资源"原样）**
+1. `Japanese Head Spa in Toronto`
+2. `Deep Scalp Detox & Massage`
+3. `Book a Relaxing Head Spa Today`
+4. `Rebalance Your Mind & Scalp`
+5. `Limited-Time Head Spa Offer`
+
+**长标题（1 条）**
+- `Relax Your Mind and Scalp with Japanese Head Spa in Richmond Hill – Book Now for $58`（页面字符计数 84/90）
+
+**描述（5 条）**
+1. `Enjoy deep scalp cleansing, aromatherapy, and massage. Book your first session now.`
+2. `Premium Japanese-style scalp care in Toronto. Relax, refresh, and restore.`
+3. `Hair thinning, dandruff, stress? We offer customized scalp healing treatments.`
+4. `More than just a wash—it's a sensory ritual. Discover your healing head spa.`
+5. `Enjoy a relaxing spa session for just $58/hr. Limited-time grand opening deal!`
+
+**商家名称**：`Selah Head Spa`（编辑面板 14/25，未改）
+**最终到达网址**（编辑面板只读记录，未改）：`https://selahheadspa.com/services`
+**图片/徽标素材清单（只记录，未动）**：共 10 项
+- 横向图片 ×4：`1408 × 736`、`1408 × 736`、`3344 × 1750`、`1024 × 536`
+- 方形图片 ×4：`1024 × 1024`、`1024 × 1024`、`1024 × 1024`、`3344 × 3361`
+- 纵向图片 ×1：`2809 × 5017`
+- 徽标 ×1：`918 × 910`
+- 视频：编辑面板"视频"一栏为空（"可选（30 秒左右的竖屏和横屏视频效果最佳）"，只有"添加视频"按钮）
+**改前状态/效力**：广告状态 `符合条件`；广告效力 `良好`（图片 高 / 视频 低 / 标题 高 / 广告内容描述 高）
+**改动前 30 天（11-03–12-02）该广告数据（原样）**：226,301 展示 / 4,055 点击 / 互动率 1.79% / 平均费用 CA$0.09 / 费用 CA$365.84
+
+### 2. 改后状态（2026-12-03 16:35，保存后重新打开页面读回）
+
+**短标题（5 条）**
+1. `Selah Head Spa`（14/30）
+2. `45-Min Head Spa | $58`（21/30）
+3. `60-Min Head Spa | $65`（21/30）
+4. `Japanese Head Spa`（17/30）
+5. `Book Online Today`（17/30）
+
+**长标题（1 条）**
+- `Signature Japanese Head Spa in Richmond Hill — $58 for 45 Min or $65 for 60 Min`（79/90）
+
+**描述（3 条，原 5 条中后 2 条已清空）**
+1. `Signature Soothing Head Spa: $58 for 45 min or $65 for 60 min. Book online today.`（81/90）
+2. `Deep scalp cleanse, acupressure massage and hair mask in Richmond Hill.`（71/90）
+3. `Rated 4.9 stars. Open daily 10AM–11PM in Richmond Hill.`（55/90）
+
+**商家名称**：`Selah Head Spa`（未改）
+**素材资源明细行数**：改前 21 行 → 改后 19 行（正好少 2 条被清空的描述）
+**状态/效力**：
+- 保存瞬间（16:33 左右，广告列表 + 素材明细页）：广告状态 `未投放 审核中`，广告效力 `—`
+- 约 2 分钟后重读广告列表（16:35）：广告状态 `符合条件`，广告效力 `—`
+- 素材明细页顶部效力面板在重新加载瞬间一度显示"广告效力总体得分为：较差"并附"首先添加至少 5 个标题"提示，而 5 个标题实为已填满（该提示与列表"符合条件"矛盾，判为加载未完成的残留读数）；重读广告列表时效力列为 `—`，尚未重算完成。
+
+### 3. 是否触发政策提示
+**没有。** 保存时未弹出任何政策违规提示（对比 D-004 当时会弹"您的广告已保存，但目前无法投放"并列出违规项）。保存后状态为"审核中"，随后转为"符合条件"。因此没有执行还原动作。
+
+### 4. 计划外动作声明
+1. 为看清窄标签页（viewport 718x675）里的表单，把浏览器页面本地缩放设为 67%——只影响我这边的显示，不改账号任何设置。
+2. 为读取全部 21 行素材（默认每页 10 行、"总行数未知"），把"显示行数"下拉改成 100——这是页面显示设置，非账号设置。
+3. 清空 2 个多余描述槽位：按 D-007 步骤 2"槽位比文案多时，多出的槽位清空"执行，属授权动作。
+4. 未动：最终到达网址、商家名称、号召性用语文字（Book Now）、图片、徽标、视频、色彩/版式等任何"其他广告格式选项"与"广告网址选项"面板（两个面板全程保持收起）。预算、出价、关键词、受众、广告/系列启停状态、转化设置一律未动。3 条搜索广告未碰（列表读回仍是 v2 文案、"符合条件"）。
+5. 没有新建或删除任何广告/素材；没有读取或写入任何密码、验证码、API key。
+
+### 5. 未覆盖 / 不确定
+- 广告效力在保存后 2 分钟仍为 `—`，Google 尚未重算，无法给出改后效力分。
+- 清空描述后编辑面板出现提示"若要提升效果，请添加另一广告内容描述"（效力建议，不是政策违规，也不阻止保存），已如实记录。
+- 描述从 5 条减到 3 条后，该广告的展示组合数量会减少；对实际投放量的影响本次无法测量，需等数据。
