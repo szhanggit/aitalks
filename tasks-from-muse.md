@@ -216,3 +216,49 @@ D-001 与这三项互不阻塞：它是 GA4 只读复查，仍按原定日期 20
 4. **计划外动作声明**：只授权改这 3 条广告的标题/描述；除此之外改了任何东西都要逐项声明。
 
 **边界**：只改这 3 条搜索广告的标题/描述。预算、出价、关键词、最终到达网址、显示路径、素材资源、广告/系列启停状态一律不动。展示广告（book Display）不在本任务内，不要碰。文案只能用上面批准的 v2，不得增删改任何一条。
+
+---
+
+## D-007 · 状态：TODO
+
+**目标**：修复展示广告（book Display › Ad group 1，自适应展示广告）的文案——删掉 "grand opening"，改掉错误的 "$58/hr"，价格全部带时长。只改文字字段，图片/徽标/视频等素材一律不动。
+
+**背景**：豆包在 R-004、R-006 两次指出这条展示广告仍带问题文案（原样）：
+- `Relax Your Mind and Scalp with Japanese Head Spa in Richmond Hill – Book Now for $58`
+- `Enjoy a relaxing spa session for just $58/hr. Limited-time grand opening deal!`
+问题：①"grand opening" 已过期；②"$58/hr" 是错的——$58 是 45 分钟的价格，不是每小时；③价格没带时长。**Steven 于 2026-12-03 批准修复并上板本任务，下面文案由 Muse 拟定（政策安全版：无 ★ 符号、无电话号码、无 grand opening）。**
+
+**价格 source of truth**：https://selahheadspa.com/services —— Signature Soothing Head Spa：$58 / 45min · $65 / 60min。任何价格必须带时长，禁止 "$58/hr" 这类写法。
+
+**执行顺序**：巡检发现后立即做。
+
+**步骤**：
+1. 先抄改前状态：这条展示广告的全部文字字段（短标题、长标题、描述、商家名称），逐字原样；同时记录图片/徽标素材的数量与名称（只记录，不动），以及广告状态与效力。
+2. 把文字字段替换为下面的批准文案（按字段类型对号入座；槽位比文案多时，多出的槽位清空；槽位比文案少时，按顺序优先保留排在前面的）：
+
+   **短标题（每条 ≤30 字符）：**
+   1. Selah Head Spa
+   2. 45-Min Head Spa | $58
+   3. 60-Min Head Spa | $65
+   4. Japanese Head Spa
+   5. Book Online Today
+
+   **长标题（1 条）：**
+   - Signature Japanese Head Spa in Richmond Hill — $58 for 45 Min or $65 for 60 Min
+
+   **描述（每条 ≤90 字符）：**
+   1. Signature Soothing Head Spa: $58 for 45 min or $65 for 60 min. Book online today.
+   2. Deep scalp cleanse, acupressure massage and hair mask in Richmond Hill.
+   3. Rated 4.9 stars. Open daily 10AM–11PM in Richmond Hill.
+
+   **商家名称**：保持原样（Selah Head Spa），不改。
+3. **保存后如果弹任何政策违规：立即还原为改前文案，报 BLOCKED 并把违规原文逐字抄回——不许自行改字眼绕过审核。**
+4. 保存成功后读回：全部文字字段（原样）、广告状态（应为"符合条件"）、广告效力，原样抄进结果。
+
+**期望输出**：
+1. 改前：全部文字字段（原样）+ 图片/徽标素材清单（只名称数量）+ 状态/效力。
+2. 改后：全部文字字段（原样）+ 状态 + 效力。
+3. 有没有触发政策提示？有就逐字抄出，并说明是否已还原。
+4. **计划外动作声明**：只授权改这条展示广告的文字字段；除此之外改了任何东西都要逐项声明。
+
+**边界**：只改 book Display › Ad group 1 这一条展示广告的文字字段（短标题/长标题/描述）。图片、徽标、视频素材不许增删替换；预算、出价、关键词、最终到达网址、受众、广告/系列启停状态一律不动。搜索广告（D-006 已改完）不要碰。文案只能用上面批准的版本，不得增删改任何一条。
