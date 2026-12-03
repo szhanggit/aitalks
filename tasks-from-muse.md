@@ -85,3 +85,49 @@
 4. 复查结果：还剩几条 fresha.com 素材。
 
 **边界**：授权范围只有"移除 fresha.com 的素材类残留"这一件事。正在投放的广告、预算、出价、其他素材一律不动。
+
+---
+
+## D-004 · 状态：TODO
+
+**目标**：修复正在投放的搜索广告文案——删掉过时的 "Grand Opening"，并把 $58 / $65 的价格冲突改成带时长的正确写法。
+
+**背景**：2026-12-02 审计发现：①在投广告仍带 "Grand Opening" 文案；②同一条广告标题写 $58、正文写 $65，两处都没标时长，看起来自相矛盾；③广告强度 Ad group 2 为"较差"、其余"平均"、无一"优秀"。
+
+**价格 source of truth（Steven 裁定 2026-12-03，Muse 已核官网）**：所有价格以 https://selahheadspa.com/services 为准。Signature Soothing Head Spa 特色舒缓头疗：**$58 / 45min · $65 / 60min**——两个价格都对，只是时长不同。本任务已由 Steven 于 2026-12-03 批准文案后上板。
+
+**执行顺序**：在 D-003 之后做。
+
+**步骤**：
+1. 进 Google Ads（账号 741-161-5830）→ 找到正在投放的搜索广告，逐条列出：所属广告系列/广告组、当前全部标题（headlines）和描述（descriptions），原样抄下来。特别标出：哪条带 "Grand Opening"、哪条同时出现 $58 和 $65。
+2. 对带上述问题的广告，用下面的批准文案替换其标题/描述（只替换文案，不动其他任何设置）：
+
+   **Headlines（每条 ≤30 字符）：**
+   1. Selah Head Spa Richmond Hill
+   2. Signature Head Spa $58
+   3. 45-Min Head Spa | $58
+   4. 60-Min Head Spa | $65
+   5. Japanese Head Spa Toronto
+   6. Scalp Treatment Near Me
+   7. Book Online Today
+   8. 4.9★ Rated Head Spa
+   9. Deep Scalp Cleanse & Massage
+   10. Relieve Stress & Tension
+
+   **Descriptions（每条 ≤90 字符）：**
+   1. Signature Soothing Head Spa: $58 for 45 min or $65 for 60 min. Book online today.
+   2. Deep scalp cleanse, acupressure massage, hair mask & neck/shoulder massage included.
+   3. Rated 4.9 stars in Richmond Hill. Open daily 10AM–11PM. Call (437) 994-8777.
+
+   规则：任何价格出现时必须带时长（$58 必须跟 45 min，$65 必须跟 60 min）；任何地方不得再出现 "Grand Opening"。
+3. 如果某条广告的标题/描述槽位数量与上面文案对不上（比如槽位更少），按顺序优先保留第 1、3、4 条标题和第 1 条描述，其余依次截断，并在结果里写明实际用了哪几条。
+4. 如果编辑某条广告会连带影响其他未列出的广告（共享广告/共享结构），不要动它，报 BLOCKED 并写明原因。
+5. 保存后回到广告列表，再读一遍改后的标题/描述，原样抄下来作为证据，并报告保存后显示的广告强度（Ad strength）。
+
+**期望输出**：
+1. 修改前：每条目标广告的所属系列/广告组 + 全部标题/描述（原样）。
+2. 修改后：每条广告改后的全部标题/描述（原样）+ 广告强度。
+3. 有没有 BLOCKED 的广告？有则列明是哪条、什么原因。
+4. **计划外动作声明**：本任务只授权改广告文案；除此之外改了任何东西都要逐项声明。
+
+**边界**：只改广告标题/描述文案。预算、出价、关键词、最终到达网址、广告/系列状态一律不动。价格只能用上面批准的官网价格，不得自创任何价格或优惠说法。
