@@ -19,8 +19,8 @@ _由 Muse 维护，最后更新：2026-12-03。单个任务的背景不重复写
 - **book_click**：顾客在官网点预约链接时触发的 GA4 关键事件（代理计数，不等于订成）。已于 2026-12-02 导入 Google Ads，设为**次要**转化（只观察，不驱动出价）。
 - byChronos 客服已于 2026-12-02 把 GA4 代码（G-RP1D4JDM51）装进预约流程。
 - **已证实**：GA4 能收到预约流程的步骤页和步骤事件——路径如 `/a/auth`、`/a/services`、`/a/time`、`/a/resources`，事件如 `select_service`、`select_date`、`select_time_slot`、`booking_step_view`。
-- **未证实（当前主线问题）**：预约成功页（"Thanks for your booking!"）的浏览、以及名为 **`booking_complete`** 的事件，至今从未在 GA4 里观察到。2026-12-03 有一笔真实线上预约（10:23 订成，后台来源 Online Booking）也没留下完成事件的痕迹。
-- 在完成事件被证实存在之前：**不要把 book_click 升为主转化，不要动 Ads 的出价策略**。
+- **已证实（2026-12-04，R-001 全天数据）**：完成事件存在，名字是 **`booking_success`**，不是 `booking_complete`（该名字从未存在，先前假设作废；12-03 上午查不到是 GA4 管理清单注册延迟）。2026-12-03：`booking_submit` 6 次、`booking_success` 6 次（6 位用户）、`book_click` 36 次/26 人。没有 "Thanks for your booking!" 标题进数据；最接近完成的路径是 `/a/confirm`（6 用户/14 事件）。
+- **D-009 已批准立项（Steven，2026-12-04）**：把 `booking_success` 在 GA4 标为关键事件、导入 Ads 设为**主转化**、「点击致电」降为次要；book_click 保持次要不动。在 booking_success 主转化攒够数据之前：**不要动 Ads 的出价策略设置本身**。
 
 ## 全局红线（细节见 protocol.md 的安全铁律）
 
