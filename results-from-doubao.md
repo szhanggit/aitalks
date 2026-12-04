@@ -343,3 +343,51 @@ D-006 要求"新文案默认不固定任何条目；若替换会连带清除某�
 
 - 「投放网络」细化选项（如移动应用展示位开关）在该系列设置页不存在独立入口，无法给出「改前的网络选择项」清单；只能记录为：类型=展示广告网络、排除内容=停放域名。
 - 暂停后不再产生新的展示/费用需要等后续数据验证；本次只能确认状态为「已暂停」。
+
+---
+
+## R-001 ← D-001 · DONE · 2026-12-04 08:10
+
+**结论**：GA4 里没有 `booking_complete` 这个事件名；但 12-03 确实收到了 6 次 `booking_success`——完成层不是完全没通，是事件名和 standing-context 里假设的不一样。
+
+**证据**（媒体资源 496898019，账号「Selah Head Spa」，报告日期统一 2026-12-03）：
+
+1. 事件清单（管理 → 数据显示 → 事件 →「近期事件」标签页；页头原话：显示的是所有关键事件以及仅在过去 28 天内发生的事件；共 16 项）里**没有 `booking_complete`**。16 项原样：`book_click`、`booking_back_click`、`booking_form_start`、`booking_step_view`、`booking_submit`、`booking_success`、`click`、`first_visit`、`page_view`、`scroll`、`select_date`、`select_service`、`select_staff`、`select_time_slot`、`session_start`、`user_engagement`。
+   - 同页「关键事件」标签页只有 2 项：`book_click`（已标关键事件）、`purchase`（未检测到任何数据流）。`booking_success` 不是关键事件。
+
+2. 报告 → 业务目标 → 查看用户互动度和留存率 → 网页和屏幕；日期 `12月3日 - 2026年12月3日`，过滤条件 `主机名 完全匹配 'go.bychronos.com'`。总计：浏览次数 `66`、活跃用户 `40`、事件数 `557`；共 `17` 行（`1-10/17` 与 `11-17/17` 两页读完），**没有出现 `(other)` 汇总行**，17 行浏览量相加正好 66。路径与浏览次数原样：
+   1. `/l/richmond-hill-L4B3B1-selah-head-spa-806103/a/services` — 64
+   2. `/l/richmond-hill-L4B3B1-selah-head-spa-806103` — 1
+   3. `/l/richmond-hill-L4B3B1-selah-head-spa-806103/g/2133706` — 1
+   4. `/l/richmond-hill-L4B3B1-selah-head-spa-806103/a/add-guests` — 0
+   5. `/l/richmond-hill-L4B3B1-selah-head-spa-806103/a/auth` — 0
+   6. `/l/richmond-hill-L4B3B1-selah-head-spa-806103/a/confirm` — 0
+   7. `/l/richmond-hill-L4B3B1-selah-head-spa-806103/a/multi-resources` — 0
+   8. `/l/richmond-hill-L4B3B1-selah-head-spa-806103/a/resources` — 0
+   9. `/l/richmond-hill-L4B3B1-selah-head-spa-806103/a/time` — 0
+   10. `/l/richmond-hill-L4B3B1-selah-head-spa-806103/auth/login` — 0
+   11. `/l/richmond-hill-L4B3B1-selah-head-spa-806103/g/2139367` — 0
+   12. `/l/richmond-hill-L4B3B1-selah-head-spa-806103/g/2140677` — 0
+   13. `/l/richmond-hill-L4B3B1-selah-head-spa-806103/g/2140911` — 0
+   14. `/l/richmond-hill-L4B3B1-selah-head-spa-806103/g/2140967` — 0
+   15. `/l/richmond-hill-L4B3B1-selah-head-spa-806103/g/2141261` — 0
+   16. `/l/richmond-hill-L4B3B1-selah-head-spa-806103/g/2142837` — 0
+   17. `/l/richmond-hill-L4B3B1-selah-head-spa-806103/profile` — 0
+   （第 4–17 行浏览次数虽为 0，但都有活跃用户与事件数，例：`/a/auth` 10 用户/15 事件、`/a/resources` 18 用户/65 事件、`/a/time` 17 用户/79 事件、`/a/confirm` 6 用户/14 事件。）
+
+3. 成功页判断：路径清单里没有含 Thanks / thanks / confirmation / success / complete / thank-you 字样的路径；最接近的是 `/l/richmond-hill-L4B3B1-selah-head-spa-806103/a/confirm`（浏览次数 `0`，活跃用户 `6`，事件 `14`）。同一份报告切到 `网页标题和屏幕类` 维度（同一天、同样主机名过滤）只有 3 个标题：`Selah Head Spa` 48 次浏览、`byChronos` 18 次、`塞拉赫德水疗中心` 0 次——**没有 "Thanks for your booking!" 这类成功页标题**。
+   - 但事件报告里 12-03 的 `booking_success` 是 **6 次**（6 位用户，占事件总数 0.45%），`booking_submit` 也是 6 次。即"完成"这一步在数据里发生过 6 回，只是记为 `booking_success`，不是 `booking_complete`。
+
+4. 报告 → 业务目标 → 查看用户互动度和留存率 → 事件，日期 `12月3日 - 2026年12月3日`：总计事件 `1,344`、活跃用户 `181`。16 个事件原样（事件数 / 用户数）：`page_view` 312/180、`session_start` 213/180、`booking_step_view` 171/40、`user_engagement` 169/96、`first_visit` 152/152、`scroll` 105/79、`select_service` 57/28、**`book_click` 36/26**、`click` 35/26、`select_staff` 20/8、`select_time_slot` 18/12、`booking_back_click` 17/6、`select_date` 15/10、`booking_form_start` 12/10、`booking_submit` 6/6、`booking_success` 6/6。
+   - 即 **12-03 `book_click` 全天事件数 = 36**。
+
+**计划外动作**：
+1. 对 GA4 设置、Google Ads、byChronos 无任何写操作：没建事件、没改关键事件标记、没动转化导入与出价相关设置。
+2. 报告页改了三次"查看态"（均未保存、未共享）：日期由默认 `过去 28 天` 改为 `12月3日 - 2026年12月3日`；新增过滤条件 `主机名 完全匹配 'go.bychronos.com'`；维度 `网页路径和屏幕类` → `网页标题和屏幕类` → 换回 `网页路径和屏幕类`。
+3. 左侧导航「网页和屏幕」按钮用常规点击点不动（提示被其他元素遮挡），改在页面内触发该按钮的点击完成跳转；只读导航，未提交数据。
+4. 为把 12-03 事件表看全翻到第 2 页，并用 URL 的 `startRow` 参数回到第 1 页；只读。
+
+**未覆盖**：
+- 没定位 `booking_success` 具体发在哪个页面路径（需按事件过滤网页报表或进"探索"，超出本任务四问，等你判断要不要另立任务）。
+- 12-03 只有 1 笔真实线上预约（10:23），但 `booking_success` 与 `booking_submit` 各记 6 次；6 次的构成（含测试/重复提交/步骤重复上报）本次数据回答不了。
+- 12-04 当天及之后的数据未看。
