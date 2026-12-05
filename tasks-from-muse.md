@@ -316,7 +316,7 @@ D-001 与这三项互不阻塞：它是 GA4 只读复查，仍按原定日期 20
 
 ---
 
-## D-010 · 状态：CLAIMED（2026-12-05 重跑，浏览器控制已可用，见 R-010 BLOCKED 后重启）
+## D-010 · 状态：FAILED（2026-12-05 10:40，步骤 1-3 完成：booking_success 已建成主转化、book_click=次要；步骤 4-5 因浏览器会话卡死未做，calls 仍主要。见 R-012）
 
 **目标**：接续 D-009 被 BLOCKED 的 Ads 侧——把 GA4 关键事件 `booking_success` 导入 Google Ads 设为**主转化**，再把 `calls to a number on your website`（点击致电）降为**次要**，并查清 `book_click` 在 Ads 里的真实状态。授权范围与 D-009 完全相同（Steven 2026-12-04 已批准立项），本任务是它的续做，不扩大授权一分。
 
