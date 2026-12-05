@@ -20,7 +20,7 @@ _由 Muse 维护，最后更新：2026-12-03。单个任务的背景不重复写
 - byChronos 客服已于 2026-12-02 把 GA4 代码（G-RP1D4JDM51）装进预约流程。
 - **已证实**：GA4 能收到预约流程的步骤页和步骤事件——路径如 `/a/auth`、`/a/services`、`/a/time`、`/a/resources`，事件如 `select_service`、`select_date`、`select_time_slot`、`booking_step_view`。
 - **已证实（2026-12-04，R-001 全天数据）**：完成事件存在，名字是 **`booking_success`**，不是 `booking_complete`（该名字从未存在，先前假设作废；12-03 上午查不到是 GA4 管理清单注册延迟）。2026-12-03：`booking_submit` 6 次、`booking_success` 6 次（6 位用户）、`book_click` 36 次/26 人。没有 "Thanks for your booking!" 标题进数据；最接近完成的路径是 `/a/confirm`（6 用户/14 事件）。
-- **D-009 执行进度（2026-12-04，R-009）**：GA4 侧已完成——`booking_success` 已标记为关键事件（关键事件现 3 项：book_click / booking_success / purchase）。Ads 侧 BLOCKED：新转化向导的建议卡事件名全空、无法确认哪张是 booking_success，豆包按协议停手，Ads 零写入；「点击致电」（确切名称 `calls to a number on your website`）仍是主转化、未降次要。疑因：关键事件标记后 Ads 候选同步延迟，或豆包环境 ad blocker 干扰建议组件。**D-010 已立项**：2026-12-05 同步窗口后重试导入 + 降次要，并查清 book_click 在 Ads 目标视图里的真实主次（列表 6 条里没显示它，但页面数据里有 id 7927147602）。在 booking_success 主转化建成并攒够数据之前：**不要动 Ads 的出价策略设置本身**。
+- **转化链已打通（2026-12-05，D-009 → D-010 → D-014 / R-009 → R-014）**：`booking_success` 已标 GA4 关键事件、已导入 Ads 建成转化操作「预约服务（Google Analytics 事件 booking_success）」（主要、仅统计一次、30 天窗口），且「预约服务」目标已设为账号默认并**加入 Search ad 的广告系列专属目标**（该系列专属目标现 4 项：实体店光顾 / 来电潜在客户 / 预约服务 / 出站点击）；`calls to a number on your website` 已降为**次要**；`book_click` 为次要（近 30 天 Ads 侧记到 30 次）。`booking_success` 在 Ads 侧尚为「等待转化记录」（导入后还没等到第一笔广告归因的预约），需过几天复查首笔是否落地。**遗留**：① book Display（已暂停）的专属目标仍不含「预约服务」——重启它之前必须先补加；② Search ad 目标集里的「出站点击」状态配置有误、「实体店光顾」需要注意，成因未查，另行立项；③「来电潜在客户」目标因 calls 降次要而显示配置有误/0 主要，属预期结果。在 booking_success 攒够数据之前：**不要动 Ads 的出价策略设置本身**（Search ad 现为「尽可能争取更多点击次数」）。
 
 ## 全局红线（细节见 protocol.md 的安全铁律）
 
