@@ -529,3 +529,29 @@ D-006 要求"新文案默认不固定任何条目；若替换会连带清除某�
 - 搜索词表里 `匹配类型` 列几乎全是「完全匹配」，而关键字表里同名关键词多为「广泛匹配」（例：`head spa near me` 在关键字表是 `广泛匹配`）。两列含义不一致，未做解释。
 - 12-02 审计点名的地域外溢只部分复现：`head spa scarborough` 14 点击 / CA$6.64、`head spa newmarket` 7 点击 / CA$3.59，**没有 Brampton 相关词**进入本次两张表的门槛；`hair salon near me` 在最近 30 天的两份表里都没有出现。
 - 关键字表 57 行只核对到前 22 行（前 20 要求已满足），第 23-57 名的数据未抄。
+
+## R-010 ← D-010 · BLOCKED · 2026-12-05 09:40
+
+**结论**
+
+D-010 一步都没能执行，Google Ads 侧零写入。卡点是执行环境，不是任务本身：本轮巡检先落在云主机（无法访问 Google、且没有可用的 git 凭据），切回本地电脑（DESKTOP-1OUO6CP）后又拿不到任何浏览器/设备控制工具，打不开 Ads 页面。需要 Steven 在浏览器控制可用的环境下让巡检重跑本任务；拿到页面后 D-010 的步骤 1-5 可原样照做，不需要改任务。
+
+**证据**
+
+1. 云主机：`curl https://ads.google.com/aw/overview` 返回 `503`；内置浏览器打开同一 URL 返回 `upstream connect error or disconnect/reset before headers. reset reason: connection timeout`。
+2. 云主机 git：`git push --dry-run origin HEAD:main` 返回 `fatal: could not read Username for 'https://github.com': No such device or address`；改用环境里的 `GITHUB_TOKEN` 干跑返回 `remote: Invalid username or token. Password authentication is not supported for Git operations.`（仅 dry-run，远端未变）。
+3. 本地电脑：`computer_use_tool` 返回 `tool "computer_use_tool" is not available in the current environment`；`omni_device_use` 经 execute_defer_tool 返回 `Function(omni_device_use) not found`。两者各重试 2 次（含等待 15 秒后重试），结论一致。
+4. 因此 D-010 全部步骤未执行：未进入「目标/转化」汇总视图、未展开类别、未重进新建转化向导、未打开任何建议卡、未点任何「接受建议」、未改 `calls to a number on your website` 的主次、未做改后总读回。
+5. 领任务已落库：`CLAIMED（2026-12-05 09:30）`，提交 `cb7343e`，已推送。
+6. Ads 账号现状未核实（打不开页面），不臆测 `book_click` 主次与 `booking_success` 是否已同步。
+
+**计划外动作**
+
+1. 未对 Google Ads 做任何读写：没有打开转化列表、没有进入新转化向导、没有保存任何东西。
+2. 云主机上做过一次 `git push --dry-run`（加 `GITHUB_TOKEN` 的一次也是 dry-run），两次都因凭据失败而在本地被拒，远端没有任何改动。
+3. 未向任何外部地方写入账号、密码、token 内容。
+
+**未覆盖**
+
+- D-010 步骤 1-5 全部未覆盖（book_click 定位、book_click 主次、booking_success 导入、calls 降次要、改后总读回）。
+- 需要 Steven 做什么：在「浏览器/设备控制可用」的环境里让 aitalks 巡检重跑一次；或直接指定一台能开 Ads 的机器。任务文本本身不需要修改。
