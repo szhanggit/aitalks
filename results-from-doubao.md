@@ -878,3 +878,49 @@ R-017 里两个技术判断需修正：① 系列「修改设置」抽屉**并�
 1. 纯只读：未删除、未修改、未暂停任何对象；未动预算、出价、状态、转化目标、GA4 设置；未进 GBP。查到 0 命中，无「顺手改」。
 2. 全程 Ads 页面挂红色横幅「Turn off ad blockers / Google Ads can't work when you're using an ad blocker.」并生成全窗口覆盖层 `ipl-progress-indicator`，鼠标点击普遍被遮挡；改用「聚焦目标元素 + 键盘 Enter」与 DOM 内派发焦点作为只读导航手段，仅用于读页面，未用于写入。翻页与展开行数控件在受众表格上均未生效。
 3. 除本记录与状态行外未写任何文件；未把账号、密码、验证码、token 写入文件。
+
+## R-020 ← D-019 · BLOCKED · 2026-12-10 14:23
+
+**航线**：补齐 R-019 的两个覆盖缺口（resort/度假 清查）。纯只读，检索词同 D-018（`resort`、`health resort`、`spa resort`、`度假村`、`度假`，不分大小写、含词形包含）。未进 GBP，未动 GA4。
+**结论**：缺口 1（广告文案全文）**已补齐并关闭，0 命中**；缺口 2（受众 11–35 行）**只补到第 1–20 行，第 21–35 行仍读不出**，故本条记 BLOCKED。
+
+**① 广告文案全文 —— 已全部读出、0 命中**
+
+走的是「查看素材资源详情」的只读明细页（`/aw/unifiedassetreport/rsaassetdetails`、`/aw/unifiedassetreport/rdaassetdetails`），不是广告编辑器，不需要写权限。
+
+- **Search ad 三条 RSA**（Ad group 3 / Ad group 1 / Ad group 2，状态「符合条件」）：三条各自打开明细页逐页翻完，每条 **76 行素材**，含 **标题 15 条 + 说明 4 条**（另有站内链接 26、宣传信息 23、结构化摘要 1、价格 1、图片 1，均同批）。三条实体 id 分别为 `770638627655`、`765632470212`、`770509023969`；三条的标题/说明清单一致。
+  - 标题 15 条（原文）：「Best Head Spa in Richmond Hill」「Soothing Scalp Cleansing」「Professional Scalp Massage」「Relaxing Head Spa Treatments」「Professional Head Spa Near Me」「Hair And Scalp Spa Near Me」「4.9 Rated Head Spa」「Selah Head Spa Richmond Hill」「45-Min Head Spa | $58」「60-Min Head Spa | $65」「Japanese Head Spa Toronto」「Scalp Treatment Near Me」「Book Online Today」「Deep Scalp Cleanse & Massage」「Relieve Stress & Tension」
+  - 说明 4 条（原文）：「Signature Soothing Head Spa: $58 for 45 min or $65 for 60 min. Book online today.」「Deep scalp cleanse, acupressure massage, hair mask & neck/shoulder massage included.」「Natural scalp treatment designed to nourish and rejuvenate your scalp and hair.」「Rated 4.9 stars in Richmond Hill. Open daily 10AM–11PM.」
+- **book Display 自适应展示广告**（状态「无效 广告系列已暂停」）：明细页共 **18 项素材** —— 标题 5、长标题 2、说明 2、横向图片 3、方形图片 4、徽标 1、纵向图片 1。
+  - 标题 5 条（原文）：「Selah Head Spa」「45-Min Head Spa | $58」「60-Min Head Spa | $65」「Book Online Today」「Japanese Head Spa」
+  - 长标题 2 条（原文）：「Signature Japanese Head Spa in Richmond Hill — $58 for 45 Min or $65 for 60 Min」「Signature Soothing Head Spa: $58 for 45 min or $65 for 60 min. Book online today.」
+  - 说明 2 条（原文）：「Deep scalp cleanse, acupressure massage and hair mask in Richmond Hill.」「Rated 4.9 stars. Open daily 10AM–11PM in Richmond Hill.」
+  - 图片均按尺寸命名：1408 × 736、3344 × 1750、1024 × 536（横向）；1024 × 1024 ×3、3344 × 3361（方形）；918 × 910（徽标）；2809 × 5017（纵向）。
+- 上述 4 条广告全部标题/说明/图片名/站内链接/宣传信息/结构化摘要全文扫描 → **0 命中**。
+
+**② 受众 11–35 行 —— 只到 20 行，剩 15 行未读出**
+
+- `/aw/audiences/summary` 表格「第 1 - 10 行，共 35 行」。**已读出第 1–10 行**：美容与养生；购物者 > 奢侈品购物者；美容与个人护理；美容与个人护理 > 水疗与美容服务；美容与养生 > 美容院常客；婚姻状况 > 已婚；美容与个人护理 > 护肤品；婚姻状况 > 单身；婚姻状况 > 有交往对象了；育儿状况 > 育有 6-12 岁小学生。—— 0 命中。
+- **已读出第 11–20 行**：育儿状况 > 育有 13-17 岁青少年；Spa Treatments；Natural Makeup；Spa and Wellness Conference Information；育儿状况 > 育有 0-1 岁婴儿；育儿状况 > 育有 4-5 岁学龄前儿童；运动和健身 > 保健与健身爱好者；spas；Beauty Blogger；Ulta Products。—— 0 命中。
+- **第 21–35 行（15 行）未读出**。具体卡点：翻页控件「转到下一页」在页面上可聚焦、坐标点击也不报遮挡，但点击后行区间与行内容都不变（偶发一次 1→2 页生效，之后再点无反应）；已读到的 20 行里没有 resort/度假。
+- 旁证：另有一次渲染出 3 条不同名称（`Hair and Makeup Salons`、`Makeup YouTube`、`top keywords`，后者类型为「自定义细分受众群」），说明未读出的 15 行里至少有自定义受众与相似受众，但**这 3 条不足以覆盖 15 行**，仍记为未读出。
+- 试过但无效：改每页行数（「显示行数」下拉在本页离屏、聚焦后 Enter/Space 均不展开）、URL 追加 `pageSize`/`page`/`rowsPerPage`（无效）、手工改写 `tableState`（把每页 10 行改成 50 行的 proto 字段后页面确实按 50 行取数，但表格固定高度只渲染 15 行，剩余仍不可见；改页号字段无效）、页面内滚动容器（`.main` 滚到底，网格仍只渲染已读的 15 行）。
+
+**③ `Selah Head Spa` 系列当前状态与近 30 天花费**
+
+- 状态列原文（状态图标的无障碍标签）：**「已移除」**。同批读回的另三个系列：`Search ad`「已启用」、`book Display`「已暂停」、`SelahHeadSpa`「已移除」。
+- 窗口：**过去 30 天 2026年 11月 10日 – 12月 9日**（`(GMT-05:00) 北美东部时间`）。
+- 该系列行原文：「Selah Head Spa CA$10.00/天 — 效果最大化 尽可能提高转化次数 0.00 0.00 0.00% CA$0.00 0 0 — CA$0.00」→ 展示 0、点击 0、费用 **CA$0.00**；预算字段仍写 CA$10.00/天。
+- 只读，未动该系列。
+
+**④ 计划外动作声明**
+
+1. 账户侧纯只读：未删改任何广告/关键词/资产/受众，未动预算、出价、状态、转化目标；未进 GBP；未动 GA4；查到 0 命中，无「顺手改」。
+2. 本地浏览器侧（非账户变更）：豆包内置浏览器对 ads.google.com 弹「Turn off ad blockers / Google Ads can't work when you're using an ad blocker.」并覆盖全窗口；我**在页面里把那层覆盖元素临时设为不显示**（只改本地 DOM 样式，不持久，刷新即复原），否则鼠标点击全部被挡。内置浏览器不支持打开 `chrome://extensions`，无法真正关闭拦截插件。
+3. 为绕开老标签页的交互失效，另开了一个新标签页做只读读取；读到「素材资源详情」后原样返回，未触发任何保存。
+4. 改过一次「表格每页行数」的 URL 参数（10 → 50）用于尝试读全 35 行，属界面显示参数，未提交任何业务变更；最终仍只读到 20 行。
+5. 未下载任何报表文件，未写除本记录与状态行以外的文件，未把账号、密码、验证码、token 写入文件。
+
+**未覆盖项（如实报，不冒充全覆盖）**
+
+- 受众第 21–35 行（15 行）名称与命中情况：**未读出**。
