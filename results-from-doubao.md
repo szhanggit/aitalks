@@ -830,3 +830,51 @@ R-017 里两个技术判断需修正：① 系列「修改设置」抽屉**并�
 1. 纯只读：未点任何会写入账户的「保存」，未改转化操作、目标、系列、出价、预算；未改 GA4 任何设置。
 2. 除本记录与状态行外未写任何文件；未把账号、密码、验证码、token 写入文件。
 3. 未旁路访问控制，未用页面 JS 代替业务操作；Ads 日期窗口的一次键盘提交与 GA4 日期选择均属筛选条件操作，无持久变更。
+
+## R-019 ← D-018 · DONE · 2026-12-10 12:33
+
+**航线**：Google Ads 账户 741-161-5830（Selah Head Spa），纯只读清查 `resort` / `health resort` / `spa resort` / `度假村` / `度假` 残留。检索不分大小写、含词形包含。范围含已暂停的 `book Display`。未进 GBP、未动 GA4。
+
+**账户内实际广告系列（4 个，含 2 个 0 展示）**：`Search ad`（搜索，CA$73/天，有效·受限 受预算限制）、`book Display`（展示，CA$12/天，已暂停）、`Selah Head Spa`（效果最大化，CA$10/天，0 展示）、`SelahHeadSpa`（搜索，CA$68/天，0 展示，其关键词显示「无效 广告系列已移除」）。
+
+**① 关键词 —— 已查、无**
+
+- 路径 `/aw/keywords`，默认过滤「关键字状态：已启用、已暂停」，共 **58 行**，逐页（每页 10 行，7 页）全部读回并全文扫描：0 命中。
+- 样本（原文）：「full service spa experience」「scalp treatment near me」「spa near me」「hair spa toronto」「head spa markham」等，均为 head spa / scalp / spa / massage 类。
+- 同页含 `SelahHeadSpa` 系列那批状态为「无效 广告系列已移除」的关键词，也一并扫描，0 命中。
+
+**② 广告文案 —— 部分覆盖，0 命中（覆盖缺口见下）**
+
+- 路径 `/aw/ads`，共 **4 条广告**：`book Display` / `Ad group 1`（自适应展示广告，状态「无效 广告系列已暂停」）；`Search ad` / `Ad group 3`、`Ad group 1`、`Ad group 2`（三条自适应搜索广告，状态「符合条件」）。
+- 表内可见文案原文（逐字）：
+  - `book Display`：标题首条「Selah Head Spa」，说明「Signature Japanese Head Spa in Richmond Hill — $58 for 45 Min or $65 for 60 Min」（该广告标题显示「以及另外 4 个」、说明「以及另外 2 个」）。
+  - `Search ad` 三条 RSA：标题「Selah Head Spa Richmond Hill | 45-Min Head Spa | $58 | 60-Min Head Spa | $65」（每条均显示「以及另外 12 项」），说明「Signature Soothing Head Spa: $58 for 45 min or $65 for 60 min. Book online today. Deep scalp cleanse, acupressure massage, hair mask & neck/shoulder massage included.」（「以及另外 2 项」），最终到达网址 `www.selahheadspa.com/services`。
+  - 以上可见文案扫描：0 命中。
+- **覆盖缺口（如实报）**：每条广告被截断的「另外 N 项」标题/说明未逐条展开。试图展开时点「查看素材资源详情」会跳进广告编辑器（`/aw/ads/edit/display?...`），且页面被广告拦截覆盖层遮住、无可用文案；`/aw/assetreport`（关联对象）表格不渲染行。因此该类不能写成「全覆盖、无」，只能说：可见文案 + 素材资源库同批文本 0 命中，逐条全文未逐字核完。
+
+**③ 资产/附加信息 —— 已查、无**
+
+- `/aw/assets` 为 404，正确地址 `/aw/assetlibrary`（标题「素材资源库」）。「所有」标签下共 **183 项**，每页 50 行、4 页全部翻完并全文扫描：0 命中。
+- 覆盖内容示例（原文）：「Signature Japanese Head Spa in Richmond Hill — $58 for 45 Min or $65 for 60 Min」「Deep scalp cleanse, acupressure massage and hair mask in Richmond Hill.」「Selah Head Spa Richmond Hill」「45-Min Head Spa | $58」；图片资产 `istockphoto-2198905989-612x612.jpg`、`istockphoto-2212838993-612x612.jpg`、`istockphoto-1192373816-612x612.jpg`、`istockphoto-1486810656-612x612.jpg`、`免费的图库图片-2025-07-21 22:26:19.732 (1)`；站内链接与结构化摘要类资产「Book An Appointment」「Made Up Your Mind? Get Your Booking Here!」（最终到达网址 `go.bychronos.com`）。
+- 标签页另含「结构化摘要」「宣传信息」类别，均在上面 183 项内。
+
+**④ 命名 —— 已查、无**
+
+- 广告系列名（`/aw/campaigns` 4 个）：`Search ad`、`book Display`、`Selah Head Spa`、`SelahHeadSpa`。
+- 广告组名（`/aw/adgroups` 5 个）：`Ad group 1`（→book Display）、`Ad group 3`、`Ad group 1`、`Ad group 2`（→Search ad）、`SelahHeadSpa`（→SelahHeadSpa）。
+- 全部 0 命中。
+
+**⑤ 受众 —— 部分覆盖，已读部分 0 命中（覆盖缺口见下）**
+
+- `/aw/audiences/summary` 显示「第 1 - 10 行，共 35 行」，总计行「细分受众群 59,669 展示 / 2,857 点击」。第 1 页 10 行名称已逐条读回：育儿状况>育有 13-17 岁青少年、`Spa Treatments`、`Natural Makeup`、`Spa and Wellness Conference Information`、育儿状况>育有 0-1 岁婴儿、育儿状况>育有 4-5 岁学龄前儿童、运动和健身>保健与健身爱好者、`spas`、`Beauty Blogger`、`Ulta Products` —— 均 0 命中。
+- 另外从 `/aw/audiences` 读到的 4 个名称亦 0 命中：美容与养生；育儿状况>育有 13-17 岁青少年；育儿状况>育有 1-3 岁幼儿；Hair and Makeup Salons。
+- **覆盖缺口（如实报）**：剩余 25 行（第 2–4 页）在本界面无法翻出——表格虚拟化（DOM 同时只渲染 1–2 行），「转到下一页」按钮无论键盘 Enter 还是派发鼠标事件后行区间都停在「第 1 - 10 行」；「显示行数」下拉也无法展开。因此该类为「已读 10/35 行 0 命中，余 25 行未读出」，不是「全覆盖、无」。
+- 旁注：`/aw/audiencemanager`、`/aw/audiencelibrary`、`/aw/audiences/manager`、`/aw/remarketing`、`/aw/users` 均为 404。「排除对象」区块当前无数据行。
+
+**总计命中：0 处。** 覆盖缺口 2 处：② 广告文案被截断的「另外 N 项」未逐条展开；⑤ 受众 25/35 行未读出。
+
+**计划外动作声明**
+
+1. 纯只读：未删除、未修改、未暂停任何对象；未动预算、出价、状态、转化目标、GA4 设置；未进 GBP。查到 0 命中，无「顺手改」。
+2. 全程 Ads 页面挂红色横幅「Turn off ad blockers / Google Ads can't work when you're using an ad blocker.」并生成全窗口覆盖层 `ipl-progress-indicator`，鼠标点击普遍被遮挡；改用「聚焦目标元素 + 键盘 Enter」与 DOM 内派发焦点作为只读导航手段，仅用于读页面，未用于写入。翻页与展开行数控件在受众表格上均未生效。
+3. 除本记录与状态行外未写任何文件；未把账号、密码、验证码、token 写入文件。
