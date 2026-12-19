@@ -1114,3 +1114,107 @@ Search ad 内按转化操作拆分（转化次数 / 所有转化次数）：
 - 在图表「指标」面板新增 `所有转化次数` 指标（仅影响我这侧的查看视图）。
 - 刷新过一次 `/aw/campaigns` 标签页以清除卡住的弹出层；刷新后日期仍为 `自定义 11-10–12-10`、细分仍为 `转化操作`、`所有转化次数` 列仍在。
 - 用临时标签尝试两个报告编辑器 URL（均 404），随后关闭该标签，未留残留。
+## R-023 ← D-022 · DONE · 2026-12-19 11:22
+
+### 读取条件
+- Google Ads 账户 `Selah Head Spa`（客户 ID `741-161-5830`），日期 `自定义 2026年12月5日 – 18日`，页脚时区 `(GMT-05:00) 北美东部时间`。
+- 第 1、2 块取自 `/aw/campaigns`（细分 = `转化 → 转化操作`）。
+- 第 3 块取自 `/aw/keywords`（已应用过滤条件：关键字状态=已启用、已暂停；显示行数 100；另下载整表核对合计）。
+- 第 4 块取自 GA4 媒体资源 `Selah Head Spa`（`p496898019`）报告 `互动度 → 事件`，日期 `自定义 12月5日 – 2026年12月18日`。
+
+### 第 1 块 · Search ad 汇总（2026-12-05 – 12-18）
+
+| 指标 | 值 |
+| --- | --- |
+| 展示次数 | 56,589 |
+| 点击次数 | 2,269 |
+| 费用 | CA$1,019.95 |
+| 平均每次点击费用 | CA$0.45 |
+| 点击率 | 4.01% |
+| 转化次数 / 所有转化次数 | 44.50 / 279.47 |
+
+平均每次点击费用取概览卡片显示值 `CA$0.45`，与 `1,019.95 ÷ 2,269 = 0.4495` 一致；表格本身无 CPC 列。
+
+### 第 2 块 · 按转化操作拆分（转化次数 / 所有转化次数）
+
+Search ad：
+
+| 转化操作 | 转化次数 | 所有转化次数 |
+| --- | --- | --- |
+| 预约服务（Google Analytics 事件 booking_success） | 6.00 | 6.00 |
+| Selah Head Spa (web) book_click | 0.00 | 199.97 |
+| Clicks to call | 0.00 | 35.00 |
+| Store visits | 38.50 | 38.50 |
+| 合计 | 44.50 | 279.47 |
+
+账户合计与 Search ad 完全一致：book Display 已暂停，SelahHeadSpa 与 Selah Head Spa 已移除，本窗口全为 0。
+原文行：`总计：当前视图中的广告系列 44.50 44.50 1.96% CA$22.92 56,589 2,269 4.01% CA$1,019.95 279.47`。
+
+### 第 3 块 · 关键字（Search ad，窗口内；37 行 / 36 个不同关键词，合计点击 2,269、费用 CA$1,019.95，与第 1 块一致）
+
+| 关键词 | 匹配类型 | 广告组 | 点击 | 费用 | 转化次数 | booking_success |
+| --- | --- | --- | --- | --- | --- | --- |
+| full service spa experience | 广泛匹配 | Ad group 3 | 617 | CA$283.35 | 4.00 | 0 |
+| scalp treatment near me | 广泛匹配 | Ad group 2 | 525 | CA$227.66 | 10.00 | 1 |
+| spa near me | 广泛匹配 | Ad group 1 | 322 | CA$144.49 | 6.50 | 1 |
+| scalp treatment Markham | 广泛匹配 | Ad group 2 | 120 | CA$53.70 | 1.00 | 0 |
+| head spa near me | 广泛匹配 | Ad group 1 | 96 | CA$42.28 | 3.00 | 1 |
+| scalp massage near me | 广泛匹配 | Ad group 1 | 81 | CA$35.14 | 2.00 | 1 |
+| "hair spa toronto" | 词组匹配 | Ad group 3 | 55 | CA$25.27 | 2.00 | 0 |
+| full body massage | 广泛匹配 | Ad group 1 | 55 | CA$24.57 | 0.00 | 0 |
+| scalp massage Toronto | 广泛匹配 | Ad group 1 | 52 | CA$24.03 | 3.00 | 0 |
+| hair spa near me | 广泛匹配 | Ad group 1 | 38 | CA$17.01 | 0.00 | 0 |
+| [head spa toronto] | 完全匹配 | Ad group 1 | 35 | CA$15.94 | 3.00 | 0 |
+| [head spa] | 完全匹配 | Ad group 1 | 33 | CA$15.12 | 0.00 | 0 |
+| scalp treatment toronto | 广泛匹配 | Ad group 2 | 33 | CA$15.01 | 2.00 | 0 |
+| japanese head spa near me | 广泛匹配 | Ad group 1 | 26 | CA$12.66 | 0.00 | 0 |
+| scalp detox | 广泛匹配 | Ad group 2 | 24 | CA$11.31 | 1.00 | 0 |
+| [head spa markham] | 完全匹配 | Ad group 1 | 24 | CA$11.11 | 2.00 | 0 |
+| "head spa Richmond Hill" | 词组匹配 | Ad group 1 | 19 | CA$8.58 | 2.00 | 0 |
+| head spa scarborough | 广泛匹配 | Ad group 1 | 17 | CA$8.31 | 0.00 | 0 |
+| "head massage near me" | 词组匹配 | Ad group 1 | 15 | CA$6.63 | 0.00 | 0 |
+| hair spa toronto | 广泛匹配 | Ad group 1 | 11 | CA$5.08 | 0.00 | 0 |
+| [hair spa] | 完全匹配 | Ad group 1 | 11 | CA$5.08 | 0.00 | 0 |
+| head massage toronto | 广泛匹配 | Ad group 1 | 10 | CA$4.73 | 1.00 | 0 |
+| japanese head spa toronto | 广泛匹配 | Ad group 1 | 9 | CA$4.45 | 0.00 | 0 |
+| [scalp massage] | 完全匹配 | Ad group 1 | 8 | CA$3.12 | 1.00 | 0 |
+| hair and scalp spa | 广泛匹配 | Ad group 1 | 7 | CA$3.01 | 0.00 | 0 |
+| hair massage near me | 广泛匹配 | Ad group 1 | 5 | CA$2.34 | 0.00 | 0 |
+| "toronto head spa" | 词组匹配 | Ad group 1 | 5 | CA$2.31 | 0.00 | 0 |
+| head spa newmarket | 广泛匹配 | Ad group 1 | 4 | CA$2.05 | 0.00 | 0 |
+| beauty day spa near me | 广泛匹配 | Ad group 1 | 3 | CA$1.43 | 0.00 | 0 |
+| [scalp care] | 完全匹配 | Ad group 1 | 2 | CA$0.96 | 0.00 | 0 |
+| "head spa Vaughan" | 词组匹配 | Ad group 1 | 2 | CA$0.93 | 0.00 | 0 |
+| "scalp spa toronto" | 词组匹配 | Ad group 1 | 2 | CA$0.89 | 0.00 | 0 |
+| japanese head spa vaughan | 广泛匹配 | Ad group 1 | 1 | CA$0.56 | 0.00 | 0 |
+| "scalp spa" | 词组匹配 | Ad group 1 | 1 | CA$0.52 | 0.00 | 0 |
+| "scalp treatment Toronto" | 词组匹配 | Ad group 1 | 1 | CA$0.32 | 1.00 | 0 |
+| scalp treatment near me | 广泛匹配 | Ad group 1 | 0 | CA$0.00 | 0.00 | 0 |
+| "scalp spa near me" | 词组匹配 | Ad group 1 | 0 | CA$0.00 | 0.00 | 0 |
+说明：`scalp treatment near me` 出现两行（Ad group 2 有量、Ad group 1 为 0 点击），按行原样保留。
+
+booking_success 归属（从页面表格按转化操作细分读取，非导出文件）：6 个关键词各 1 次 —— `scalp treatment near me`、`spa near me`、`head spa near me`、`"head spa Richmond Hill"`、`scalp massage near me`、`"hair spa toronto"`，合计 6.00，与第 2 块 Search ad 的 booking_success 6.00 一致；其余关键词 booking_success 均为 0。
+
+### 第 4 块 · GA4（2026-12-05 – 12-18，媒体资源 Selah Head Spa）
+
+| 事件 | 事件数 | 用户总数 |
+| --- | --- | --- |
+| booking_success | 60 | 58 |
+| book_click | 403 | 329 |
+
+参照：同窗口全部事件 18,419 次 / 用户 2,144；报告内另有 `booking_submit` 60 次 / 58 用户、`booking_form_start` 99 / 83、`book_again_click` 4 / 4。
+
+### 口径与差异（只列事实）
+- Ads 的 booking_success 6.00 与 GA4 的 booking_success 60 次不是同一口径：Ads 只计可归因到广告点击的转化，GA4 事件含全部来源。两者相差 54，未做归因分析。
+- 页面提示「报告并非实时的」。同窗口两次读取有微差：按转化次数排序后总计显示 `43.50`、`scalp treatment near me` 展示 `10,752`；未排序时为 `44.50` / `10,753`。`Store visits` 为模型估算值，逐词合计 37.50 与系列级 38.50 差 0.50。
+- 关键字表应用了 1 个过滤条件（关键字状态：已启用、已暂停），不含「已移除」关键字；已移除系列 SelahHeadSpa 下的词本窗口全为 0。
+
+### 计划外动作（均为视图层，无投放改动）
+- Ads：日期由 `11-10–12-10` 改为 `12-05–12-18`；打开并关闭 `转化 → 转化操作` 细分；按「转化次数」排序；显示行数改为 100。
+- GA4：报告日期由「过去 28 天」改为 `12-05–12-18`；仅浏览，未进「管理」修改设置。
+- 下载：`搜索关键字报告.csv` 一份保存到本机 Downloads（用于核对 37 行合计）；同一报表带转化细分时被浏览器多文件下载策略拦下，未落盘，故逐词 booking_success 从页面表格读取。
+- 未改动预算、出价、状态、关键字、转化操作、结算信息。
+
+### 未覆盖
+- 逐日数据：Google Ads 一张表只允许一个细分维度，`转化操作` 已占用，未取逐日曲线数值（canvas 无可读数值）。
+- 广告拦截插件提示仍在（页面 `Turn off ad blockers`）；本次全为只读，未触发编辑类操作，编辑是否可用未验证。
